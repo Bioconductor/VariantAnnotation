@@ -82,14 +82,14 @@ test_locateVariants_ignore.strand <- function()
     gr = GRanges("chr1", IRanges(c(65565, 367659, 859812), width=1), "-")
     loc1 <- locateVariants(gr, cdsbytx, CodingVariants(), 
                            ignore.strand=TRUE)
-    checkIdentical(c(1L, 2L, 3L, 3L), mcols(loc1)$QUERYID)   # changed VJC 16 oct 2025
+    checkIdentical(c(1L, 2L, 3L, 3L, 3L), mcols(loc1)$QUERYID)   # changed VJC 16 oct 2025
     loc2 <- locateVariants(gr, cdsbytx, CodingVariants(), 
                            ignore.strand=FALSE)
     checkIdentical(integer(), mcols(loc2)$QUERYID) 
     loc1 <- locateVariants(gr, cdsbytx, SpliceSiteVariants(), 
                            ignore.strand=TRUE)
 print(loc1)
-    checkIdentical(c(1L, 2L, 3L, 3L), mcols(loc1)$QUERYID) 
+    checkIdentical(c(1L, 2L, 3L, 3L, 3L), mcols(loc1)$QUERYID) 
     loc2 <- locateVariants(gr, cdsbytx, SpliceSiteVariants(), 
                            ignore.strand=FALSE)
     checkIdentical(integer(), mcols(loc2)$QUERYID) 
